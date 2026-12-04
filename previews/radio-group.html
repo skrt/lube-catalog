@@ -114,7 +114,7 @@
               @keydown.up.prevent="moveRadio($event.target, -1)"
               @keydown.left.prevent="moveRadio($event.target, -1)"
               :class="radioSelected === item.id ? 'bg-white shadow-border-primary' : 'bg-white shadow-border-base-content-20 group-hover:shadow-border-2-primary'">
-              <div x-show="radioSelected === item.id" class="absolute inset-[5px] rounded-full bg-primary"></div>
+              <div x-show="radioSelected === item.id" class="absolute inset-1.25 rounded-full bg-primary"></div>
             </div>
             <span class="text-sm leading-5 text-base-content" x-text="item.label"></span>
           </div>
@@ -162,7 +162,7 @@
         </div>
         <div class="flex gap-2 items-center">
           <div class="relative shrink-0 size-5 rounded-full bg-white shadow-border-primary">
-            <div class="absolute inset-[5px] rounded-full bg-primary"></div>
+            <div class="absolute inset-1.25 rounded-full bg-primary"></div>
           </div>
           <span class="text-sm leading-5 text-base-content">Selected</span>
         </div>
@@ -172,7 +172,7 @@
         </div>
         <div class="flex gap-2 items-center">
           <div class="relative shrink-0 size-5 rounded-full bg-white shadow-border-base-content-10">
-            <div class="absolute inset-[5px] rounded-full bg-base-content/10"></div>
+            <div class="absolute inset-1.25 rounded-full bg-base-content/10"></div>
           </div>
           <span class="text-sm leading-5 text-base-content/30">Selected-Disabled</span>
         </div>
@@ -191,7 +191,7 @@
         </div>
         <div class="flex gap-2 items-center">
           <div class="relative shrink-0 size-5 rounded-full bg-white shadow-border-primary">
-            <div class="absolute inset-[5px] rounded-full bg-primary"></div>
+            <div class="absolute inset-1.25 rounded-full bg-primary"></div>
           </div>
           <span class="text-sm leading-5 text-base-content">md</span>
         </div>

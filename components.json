@@ -7385,7 +7385,7 @@
               "variant": "ON",
               "tokens": {
                 "border": "shadow-border-primary",
-                "dot": "inset-[5px] rounded-full bg-primary"
+                "dot": "inset-1.25 rounded-full bg-primary"
               }
             },
             {

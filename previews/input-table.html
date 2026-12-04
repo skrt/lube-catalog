@@ -284,7 +284,7 @@
         <div>
           <div class="size-12 border-b border-base-content/10 flex items-center justify-center hover:bg-base-200">
             <div class="relative size-5 rounded-full bg-white shadow-border-primary">
-              <div class="absolute inset-[5px] rounded-full bg-primary"></div>
+              <div class="absolute inset-1.25 rounded-full bg-primary"></div>
             </div>
           </div>
           <p class="text-[10px] text-gray-400 mt-1.5">ON</p>
@@ -509,14 +509,14 @@
               <div class="relative size-5 rounded-full bg-white cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary" tabindex="0"
                 :class="mail.dest === 'to' ? 'shadow-border-primary' : 'shadow-border-base-content-20 hover:shadow-border-2-primary'"
                 @keydown.enter.prevent="mail.dest = 'to'">
-                <div x-show="mail.dest === 'to'" class="absolute inset-[5px] rounded-full bg-primary"></div>
+                <div x-show="mail.dest === 'to'" class="absolute inset-1.25 rounded-full bg-primary"></div>
               </div>
             </div>
             <div class="w-12 shrink-0 border-b border-base-content/10 flex items-center justify-center cursor-pointer" @click="mail.dest = 'cc'">
               <div class="relative size-5 rounded-full bg-white cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-primary" tabindex="0"
                 :class="mail.dest === 'cc' ? 'shadow-border-primary' : 'shadow-border-base-content-20 hover:shadow-border-2-primary'"
                 @keydown.enter.prevent="mail.dest = 'cc'">
-                <div x-show="mail.dest === 'cc'" class="absolute inset-[5px] rounded-full bg-primary"></div>
+                <div x-show="mail.dest === 'cc'" class="absolute inset-1.25 rounded-full bg-primary"></div>
               </div>
             </div>
             <div class="group flex-1 min-h-12 py-2 px-0 border-b border-base-content/10 flex flex-col justify-center cursor-text" @click="$event.currentTarget.querySelector('input').focus()">
