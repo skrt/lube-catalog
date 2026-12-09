@@ -90,6 +90,10 @@
               {
                 "label": "Danger",
                 "desc": "破壊的アクションの最終確認CTA。破棄が主目的の画面（タスクリスト等）では画面上の破棄ボタンにも使う"
+              },
+              {
+                "label": "Warning",
+                "desc": "Info（Warning）の中で、その警告に応える操作にだけ使う（例: 指示の内容を入力欄に反映）。画面の単独のボタンには使わない"
               }
             ]
           },
@@ -124,7 +128,8 @@
             "Primary",
             "Secondary",
             "Tertiary",
-            "Danger"
+            "Danger",
+            "Warning"
           ],
           "description": "ボタンの色バリアント"
         },
@@ -198,6 +203,14 @@
                 "background": "bg-danger",
                 "hover": "hover:bg-danger-hover",
                 "text": "text-danger-content"
+              }
+            },
+            {
+              "variant": "Warning",
+              "tokens": {
+                "background": "bg-warning",
+                "hover": "hover:bg-warning-hover",
+                "text": "text-warning-content"
               }
             },
             {
@@ -2186,9 +2199,14 @@
         "rules": [
           "Type は Help/Info のほか Error/Warning/Success（soft 背景）もある。どれも用途は「事前に見せる情報」で操作応答ではない",
           "Show Description=false でタイトルのみのコンパクト表示にできる",
+          "Show Title=false で、タイトルを出さず説明文だけにできる。文そのものが本体で、同じタイトルを何か所にも繰り返すことになるときに使う",
+          "中に操作を置ける。置けるのは Button の sm を2つまで。行の右に、弱い操作を左・主の操作を右に並べる",
+          "Warning の主の操作には、Button の Warning を使う",
+          "1つの Info に、複数の文を行として並べられる。行の間は線で区切る。同じ置き場に、1件ずつ別の Info を並べない",
           "例外——アカウント作成・ログインの認証エラーは Info（Error）で表示する。理由: ①Toast は消えた後にエラー内容が画面に残らない ②フィールド個別のエラー表示だと「アカウントは存在してパスワードのみ誤り」等が攻撃者に伝わる。そのため「アカウントが存在しないか、パスワードが間違っています」という曖昧な表現で常駐表示する"
         ]
       },
+      "hasExamples": true,
       "props": [
         {
           "name": "Type",
@@ -2220,6 +2238,18 @@
           "type": "boolean",
           "default": true,
           "description": "補足メッセージの表示/非表示。falseでアイコン+タイトルのみのコンパクト表示"
+        },
+        {
+          "name": "Show Title",
+          "type": "boolean",
+          "default": true,
+          "description": "タイトルの表示/非表示。falseでアイコン+説明文のみ"
+        },
+        {
+          "name": "Show Action",
+          "type": "boolean",
+          "default": false,
+          "description": "行の右の操作（Button sm・2つまで）の表示/非表示"
         }
       ],
       "tokens": [
@@ -2278,7 +2308,11 @@
                 "radius": "rounded-md (6px)",
                 "border": "border border-base-content/5",
                 "gap": "gap-1 (4px)",
-                "icon-size": "w-4 h-4 (16px)"
+                "icon-size": "w-3.5 h-3.5 (14px)",
+                "icon-offset (Show Title: false)": "mt-0.75（1行目の高さに合わせる）",
+                "action": "shrink-0 flex gap-2 items-center h-5（Button sm を行の高さの中央に置く。行の高さは変えない）",
+                "action-gap": "gap-3（文と操作の間）",
+                "row-divider": "border-t border-base-content/5 pt-2 mt-2"
               }
             }
           ]

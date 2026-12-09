@@ -23,6 +23,7 @@
   --color-success-content: #f5fef9;
   --color-success-soft: #f5fef9;
   --color-warning: #de781f;
+  --color-warning-hover: #ca6d1c;
   --color-warning-content: #fffcf8;
   --color-warning-soft: #fffcf8;
   --color-info: #535671;
@@ -55,6 +56,7 @@
     Secondary: bg #e8e8fd, hover #e0e0f5, text #0a0ac2
     Tertiary:  bg #f8f8fa, hover #eeeef2, text #101016
     Danger:    bg #c94043, hover #b7393c, text #fff5f5
+    Warning:   bg #de781f, hover #ca6d1c, text #fffcf8（Info（Warning）の中で使う）
     Disabled:  bg #eeeef2, text rgba(16,16,22,0.3)
     Border:    rgba(16,16,22,0.05)
     Radius:    4px (rounded)
@@ -82,6 +84,10 @@
         <button class="inline-flex items-center gap-2 h-10 px-4 py-2.5 text-sm font-semibold text-danger-content rounded-md bg-danger shadow-border-base-content-5 hover:bg-danger-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>
           Danger
+        </button>
+        <button class="inline-flex items-center gap-2 h-10 px-4 py-2.5 text-sm font-semibold text-warning-content rounded-md bg-warning shadow-border-base-content-5 hover:bg-warning-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>
+          Warning
         </button>
       </div>
     </div>
@@ -182,6 +188,29 @@
           Default
         </button>
         <button class="inline-flex items-center gap-2 h-8 px-3 py-2 text-xs font-semibold text-danger-content rounded-md bg-danger-hover shadow-border-base-content-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          Hover
+        </button>
+        <button disabled class="inline-flex items-center gap-2 h-8 px-3 py-2 text-xs font-semibold text-base-content/30 rounded-md bg-base-300 cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          Disabled
+        </button>
+        <button disabled class="inline-flex items-center gap-2 h-8 px-3 py-2 text-xs font-semibold text-base-content/30 rounded-md bg-base-300 cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <svg class="w-3.5 h-3.5 animate-spin" viewBox="0 0 16 16" fill="none">
+            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="2" opacity="0.3"/>
+            <path d="M14 8a6 6 0 0 0-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Loading
+        </button>
+      </div>
+    </div>
+
+    <!-- States (Warning) -->
+    <div>
+      <p class="flex items-center gap-1.5 text-xs font-normal text-gray-400 tracking-wider mb-4">States (Warning)</p>
+      <div class="flex flex-wrap items-center gap-3">
+        <button class="inline-flex items-center gap-2 h-8 px-3 py-2 text-xs font-semibold text-warning-content rounded-md bg-warning shadow-border-base-content-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          Default
+        </button>
+        <button class="inline-flex items-center gap-2 h-8 px-3 py-2 text-xs font-semibold text-warning-content rounded-md bg-warning-hover shadow-border-base-content-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
           Hover
         </button>
         <button disabled class="inline-flex items-center gap-2 h-8 px-3 py-2 text-xs font-semibold text-base-content/30 rounded-md bg-base-300 cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">

@@ -23,6 +23,7 @@
   --color-success-content: #f5fef9;
   --color-success-soft: #f5fef9;
   --color-warning: #de781f;
+  --color-warning-hover: #ca6d1c;
   --color-warning-content: #fffcf8;
   --color-warning-soft: #fffcf8;
   --color-info: #535671;
@@ -41,7 +42,7 @@
 }
 </style>
 <style>#back-link { display: inline-flex; } .in-iframe #back-link { display: none; } .in-iframe body { padding: 0 !important; } .in-iframe.demo-only body { background: #f8f8fa !important; padding: 36px 32px 32px !important; min-height: 100vh !important; box-sizing: border-box; }</style>
-<script>if (window !== window.top) { document.documentElement.classList.add("in-iframe"); var view = new URLSearchParams(location.search).get("view"); if (view === "demo") document.documentElement.classList.add("demo-only"); document.addEventListener("DOMContentLoaded", function() { var el = document.getElementById("back-link"); if (el) el.remove(); var demo = document.getElementById("demo-section"); if (view === "demo" && demo) { document.body.appendChild(demo); Array.from(document.body.children).forEach(function(c) { if (c === demo || c.tagName === "SCRIPT" || c.hasAttribute("data-demo-keep")) return; c.remove(); }); } else if (view === "preview" && demo) { demo.remove(); } }); }</script>
+<script>if (window !== window.top) { document.documentElement.classList.add("in-iframe"); var view = new URLSearchParams(location.search).get("view"); if (view === "demo") document.documentElement.classList.add("demo-only"); document.addEventListener("DOMContentLoaded", function() { var el = document.getElementById("back-link"); if (el) el.remove(); var demo = document.getElementById("demo-section"); var examples = document.getElementById("examples-section"); if (view === "demo" && demo) { document.body.appendChild(demo); Array.from(document.body.children).forEach(function(c) { if (c === demo || c.tagName === "SCRIPT" || c.hasAttribute("data-demo-keep")) return; c.remove(); }); } else if (view === "examples" && examples) { document.body.appendChild(examples); Array.from(document.body.children).forEach(function(c) { if (c === examples || c.tagName === "SCRIPT") return; c.remove(); }); } else if (view === "preview") { if (demo) demo.remove(); if (examples) examples.remove(); } }); }</script>
 </head>
 <body class="bg-white p-8">
   <a href="../" class="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-gray-600 mb-4" id="back-link">
@@ -63,6 +64,9 @@
     Icon:    14px (w-3.5)
     Title:   text-sm font-semibold (14px / 20px)
     Message: text-sm (14px / 20px)
+    Show Title: false → アイコンと説明文を横に並べる（アイコンは1行目の高さに合わせる＝上に 3px）
+    Action:  行の右に Button sm を2つまで（左 = 弱い操作・右 = 主の操作）。行の高さ 20px は変えない
+    Rows:    行の間は border-t（base-content/5）＋上下 8px
   -->
 
   <div class="space-y-10">
@@ -165,6 +169,199 @@
           </div>
         </div>
 
+      </div>
+    </div>
+
+    <!-- Show Title = false（アイコン＋説明文だけ） -->
+    <div>
+      <p class="flex items-center gap-1.5 text-xs font-normal text-gray-400 tracking-wider mb-4">Show Title: false</p>
+      <div class="space-y-3 max-w-sm">
+
+        <!-- Success -->
+        <div class="flex gap-1 items-start px-4 py-3 rounded-md border border-base-content/5 bg-success-content">
+          <svg class="w-3.5 h-3.5 mt-0.75 shrink-0 text-success" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          <p class="flex-1 min-w-0 text-sm leading-5 text-success">補足メッセージ</p>
+        </div>
+
+        <!-- Warning -->
+        <div class="flex gap-1 items-start px-4 py-3 rounded-md border border-base-content/5 bg-warning-content">
+          <svg class="w-3.5 h-3.5 mt-0.75 shrink-0 text-warning" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <p class="flex-1 min-w-0 text-sm leading-5 text-warning">注意内容補足メッセージ</p>
+        </div>
+
+        <!-- Error -->
+        <div class="flex gap-1 items-start px-4 py-3 rounded-md border border-base-content/5 bg-danger-content">
+          <svg class="w-3.5 h-3.5 mt-0.75 shrink-0 text-danger" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+          <p class="flex-1 min-w-0 text-sm leading-5 text-danger">エラー内容補足メッセージ</p>
+        </div>
+
+        <!-- Info -->
+        <div class="flex gap-1 items-start px-4 py-3 rounded-md border border-base-content/5 bg-base-200">
+          <svg class="w-3.5 h-3.5 mt-0.75 shrink-0 text-base-content" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <p class="flex-1 min-w-0 text-sm leading-5 text-base-content">補足メッセージ</p>
+        </div>
+
+        <!-- Help -->
+        <div class="flex gap-1 items-start px-4 py-3 rounded-md border border-base-content/5 bg-base-200">
+          <svg class="w-3.5 h-3.5 mt-0.75 shrink-0 text-base-content" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          <p class="flex-1 min-w-0 text-sm leading-5 text-base-content">ヘルプメッセージ</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Action（行の右に Button sm を2つまで。左 = 弱い操作・右 = 主の操作） -->
+    <div>
+      <p class="flex items-center gap-1.5 text-xs font-normal text-gray-400 tracking-wider mb-4">Action</p>
+      <div class="space-y-3 max-w-2xl">
+        <div class="flex gap-1 items-start px-4 py-3 rounded-md border border-base-content/5 bg-warning-content">
+          <svg class="w-3.5 h-3.5 mt-0.75 shrink-0 text-warning" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <div class="flex-1 min-w-0 flex flex-col">
+            <div class="flex gap-3 items-start">
+              <div class="flex-1 min-w-0 flex flex-col">
+                <p class="text-sm leading-5 text-warning">注意内容補足メッセージ</p>
+              </div>
+              <div class="shrink-0 flex gap-2 items-center h-5">
+                <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-base-content rounded-md bg-base-200 shadow-border-base-content-5 hover:bg-base-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">Tertiary</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-1 items-start px-4 py-3 rounded-md border border-base-content/5 bg-warning-content">
+          <svg class="w-3.5 h-3.5 mt-0.75 shrink-0 text-warning" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <div class="flex-1 min-w-0 flex flex-col">
+            <div class="flex gap-3 items-start">
+              <div class="flex-1 min-w-0 flex flex-col">
+                <p class="text-sm leading-5 text-warning">注意内容補足メッセージ</p>
+              </div>
+              <div class="shrink-0 flex gap-2 items-center h-5">
+                <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-base-content rounded-md bg-base-200 shadow-border-base-content-5 hover:bg-base-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">Tertiary</button>
+                <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-warning-content rounded-md bg-warning shadow-border-base-content-5 hover:bg-warning-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">Warning</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rows（1つの Info に複数の文。行の間を線で区切る） -->
+    <div>
+      <p class="flex items-center gap-1.5 text-xs font-normal text-gray-400 tracking-wider mb-4">Rows</p>
+      <div class="space-y-3 max-w-2xl">
+        <div class="flex gap-1 items-start px-4 py-3 rounded-md border border-base-content/5 bg-warning-content">
+          <svg class="w-3.5 h-3.5 mt-0.75 shrink-0 text-warning" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <div class="flex-1 min-w-0 flex flex-col">
+            <div class="flex gap-3 items-start">
+              <div class="flex-1 min-w-0 flex flex-col">
+                <p class="text-sm leading-5 text-warning">注意内容補足メッセージ</p>
+              </div>
+              <div class="shrink-0 flex gap-2 items-center h-5">
+                <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-base-content rounded-md bg-base-200 shadow-border-base-content-5 hover:bg-base-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">Tertiary</button>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start border-t border-base-content/5 pt-2 mt-2">
+              <div class="flex-1 min-w-0 flex flex-col">
+                <p class="text-sm leading-5 text-warning">注意内容補足メッセージ</p>
+              </div>
+              <div class="shrink-0 flex gap-2 items-center h-5">
+                <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-base-content rounded-md bg-base-200 shadow-border-base-content-5 hover:bg-base-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">Tertiary</button>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start border-t border-base-content/5 pt-2 mt-2">
+              <div class="flex-1 min-w-0 flex flex-col">
+                <p class="text-sm leading-5 text-warning">注意内容補足メッセージ</p>
+              </div>
+              <div class="shrink-0 flex gap-2 items-center h-5">
+                <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-base-content rounded-md bg-base-200 shadow-border-base-content-5 hover:bg-base-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">Tertiary</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Examples -->
+    <div id="examples-section">
+      <p class="flex items-center gap-1.5 text-xs font-normal text-gray-400 tracking-wider mb-4">入力欄の下に出す指示</p>
+      <div class="max-w-2xl mb-8">
+        <div class="flex gap-1 items-start px-4 py-3 rounded-md border border-base-content/5 bg-warning-content">
+          <svg class="w-3.5 h-3.5 mt-0.75 shrink-0 text-warning" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <div class="flex-1 min-w-0 flex flex-col">
+            <div class="flex gap-3 items-start">
+              <div class="flex-1 min-w-0 flex flex-col">
+                <p class="text-sm leading-5 text-warning">納品先（【本社倉庫】【大阪倉庫】）を記載する</p>
+              </div>
+              <div class="shrink-0 flex gap-2 items-center h-5">
+                <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-base-content rounded-md bg-base-200 shadow-border-base-content-5 hover:bg-base-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">指示を修正</button>
+                <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-warning-content rounded-md bg-warning shadow-border-base-content-5 hover:bg-warning-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">反映</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="flex items-center gap-1.5 text-xs font-normal text-gray-400 tracking-wider mb-4">複数の指示（条件つき）</p>
+      <div class="max-w-2xl mb-8">
+        <div class="flex gap-1 items-start px-4 py-3 rounded-md border border-base-content/5 bg-warning-content">
+          <svg class="w-3.5 h-3.5 mt-0.75 shrink-0 text-warning" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <div class="flex-1 min-w-0 flex flex-col">
+            <div class="flex gap-3 items-start">
+              <div class="flex-1 min-w-0 flex flex-col">
+                <p class="text-sm font-semibold leading-5 text-warning">配送箱（埼玉納品）以外のとき</p>
+                <p class="text-sm leading-5 text-warning">発注請書を送付する</p>
+              </div>
+              <div class="shrink-0 flex gap-2 items-center h-5">
+                <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-base-content rounded-md bg-base-200 shadow-border-base-content-5 hover:bg-base-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">指示を修正</button>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start border-t border-base-content/5 pt-2 mt-2">
+              <div class="flex-1 min-w-0 flex flex-col">
+                <p class="text-sm font-semibold leading-5 text-warning">1時間以上納品が遅れるとき</p>
+                <p class="text-sm leading-5 text-warning">物流担当の小川さんに連絡する</p>
+              </div>
+              <div class="shrink-0 flex gap-2 items-center h-5">
+                <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-base-content rounded-md bg-base-200 shadow-border-base-content-5 hover:bg-base-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">指示を修正</button>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start border-t border-base-content/5 pt-2 mt-2">
+              <div class="flex-1 min-w-0 flex flex-col">
+                <p class="text-sm leading-5 text-warning">階段上げ作業不可</p>
+              </div>
+              <div class="shrink-0 flex gap-2 items-center h-5">
+                <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-base-content rounded-md bg-base-200 shadow-border-base-content-5 hover:bg-base-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">指示を修正</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="flex items-center gap-1.5 text-xs font-normal text-gray-400 tracking-wider mb-4">複数の欄の指示（欄の名前を Badge で添える）</p>
+      <div class="max-w-2xl">
+        <div class="flex gap-1 items-start px-4 py-3 rounded-md border border-base-content/5 bg-warning-content">
+          <svg class="w-3.5 h-3.5 mt-0.75 shrink-0 text-warning" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          <div class="flex-1 min-w-0 flex flex-col">
+            <div class="flex gap-3 items-start">
+              <div class="flex-1 min-w-0 flex flex-col">
+                <div class="flex gap-1.5 items-start">
+                  <span class="shrink-0 mt-0.5 inline-flex items-center justify-center px-1.5 py-0 text-xs leading-4 text-warning-content rounded-full bg-warning">品名</span>
+                  <p class="flex-1 min-w-0 text-sm leading-5 text-warning">末尾に「（EC用）」を付ける</p>
+                </div>
+              </div>
+              <div class="shrink-0 flex gap-2 items-center h-5">
+                <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-base-content rounded-md bg-base-200 shadow-border-base-content-5 hover:bg-base-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">指示を修正</button>
+              </div>
+            </div>
+            <div class="flex gap-3 items-start border-t border-base-content/5 pt-2 mt-2">
+              <div class="flex-1 min-w-0 flex flex-col">
+                <div class="flex gap-1.5 items-start">
+                  <span class="shrink-0 mt-0.5 inline-flex items-center justify-center px-1.5 py-0 text-xs leading-4 text-warning-content rounded-full bg-warning">メモ</span>
+                  <p class="flex-1 min-w-0 text-sm leading-5 text-warning">「パレット数」を記載する</p>
+                </div>
+              </div>
+              <div class="shrink-0 flex gap-2 items-center h-5">
+                <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-base-content rounded-md bg-base-200 shadow-border-base-content-5 hover:bg-base-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">指示を修正</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
