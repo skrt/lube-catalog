@@ -210,7 +210,7 @@
       </div>
     </div>
 
-    <!-- Action（行の右に Button sm を2つまで。左 = 弱い操作・右 = 主の操作） -->
+    <!-- Action（行の右に Button sm を2つまで。左 = 弱い操作（どの Type も Tertiary）・右 = 主の操作（色は Type で決まる: Warning=Warning／Error=Danger／Info・Help=Primary／Success=Secondary）） -->
     <div>
       <p class="flex items-center gap-1.5 text-xs font-normal text-gray-400 tracking-wider mb-4">Action</p>
       <div class="space-y-3 max-w-2xl">
@@ -237,6 +237,66 @@
               <div class="shrink-0 flex gap-2 items-center h-5">
                 <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-base-content rounded-md bg-base-200 shadow-border-base-content-5 hover:bg-base-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">Tertiary</button>
                 <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-warning-content rounded-md bg-warning shadow-border-base-content-5 hover:bg-warning-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">Warning</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Error: 主の操作は Danger -->
+        <div class="flex gap-1 items-start px-4 py-3 rounded-md border border-base-content/5 bg-danger-content">
+          <svg class="w-3.5 h-3.5 mt-0.75 shrink-0 text-danger" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+          <div class="flex-1 min-w-0 flex flex-col">
+            <div class="flex gap-3 items-start">
+              <div class="flex-1 min-w-0 flex flex-col">
+                <p class="text-sm leading-5 text-danger">エラー内容補足メッセージ</p>
+              </div>
+              <div class="shrink-0 flex gap-2 items-center h-5">
+                <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-base-content rounded-md bg-base-200 shadow-border-base-content-5 hover:bg-base-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">Tertiary</button>
+                <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-danger-content rounded-md bg-danger shadow-border-base-content-5 hover:bg-danger-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">Danger</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Info: 主の操作は Primary -->
+        <div class="flex gap-1 items-start px-4 py-3 rounded-md border border-base-content/5 bg-base-200">
+          <svg class="w-3.5 h-3.5 mt-0.75 shrink-0 text-base-content" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <div class="flex-1 min-w-0 flex flex-col">
+            <div class="flex gap-3 items-start">
+              <div class="flex-1 min-w-0 flex flex-col">
+                <p class="text-sm leading-5 text-base-content">補足メッセージ</p>
+              </div>
+              <div class="shrink-0 flex gap-2 items-center h-5">
+                <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-base-content rounded-md bg-base-200 shadow-border-base-content-5 hover:bg-base-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">Tertiary</button>
+                <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-primary-content rounded-md bg-primary shadow-border-base-content-5 hover:bg-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">Primary</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Help: 主の操作は Primary -->
+        <div class="flex gap-1 items-start px-4 py-3 rounded-md border border-base-content/5 bg-base-200">
+          <svg class="w-3.5 h-3.5 mt-0.75 shrink-0 text-base-content" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          <div class="flex-1 min-w-0 flex flex-col">
+            <div class="flex gap-3 items-start">
+              <div class="flex-1 min-w-0 flex flex-col">
+                <p class="text-sm leading-5 text-base-content">ヘルプメッセージ</p>
+              </div>
+              <div class="shrink-0 flex gap-2 items-center h-5">
+                <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-base-content rounded-md bg-base-200 shadow-border-base-content-5 hover:bg-base-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">Tertiary</button>
+                <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-primary-content rounded-md bg-primary shadow-border-base-content-5 hover:bg-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">Primary</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Success: 主の操作は Secondary -->
+        <div class="flex gap-1 items-start px-4 py-3 rounded-md border border-base-content/5 bg-success-content">
+          <svg class="w-3.5 h-3.5 mt-0.75 shrink-0 text-success" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          <div class="flex-1 min-w-0 flex flex-col">
+            <div class="flex gap-3 items-start">
+              <div class="flex-1 min-w-0 flex flex-col">
+                <p class="text-sm leading-5 text-success">補足メッセージ</p>
+              </div>
+              <div class="shrink-0 flex gap-2 items-center h-5">
+                <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-base-content rounded-md bg-base-200 shadow-border-base-content-5 hover:bg-base-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">Tertiary</button>
+                <button class="inline-flex items-center gap-2 h-6 px-2 py-1 text-xs font-semibold text-secondary-content rounded-md bg-secondary shadow-border-base-content-5 hover:bg-secondary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">Secondary</button>
               </div>
             </div>
           </div>
